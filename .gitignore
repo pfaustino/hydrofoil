@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/models/*.glb
+coverage/
+.playwright/
+test-results/
+playwright-report/
+*.local

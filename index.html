@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hydrofoil</title>
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <header id="brand">Hydrofoil</header>
+
+  <section id="intro">
+    <p class="eyebrow">Open water</p>
+    <h1>Push the board down. The foil pays it back as speed.</h1>
+    <p class="lede">A hydrofoil wing under the board tilts its lift forward when you drive it down through the water. Release, let the board rise, and do it again. Wind is optional.</p>
+    <div id="intro-modes">
+      <button type="button" data-mode="none" class="is-on">None<span>Pump only</span></button>
+      <button type="button" data-mode="wing">Wing<span>Flap and fly</span></button>
+      <button type="button" data-mode="sail">Sail<span>Wind does the work</span></button>
+    </div>
+    <button type="button" id="launch">Launch</button>
+    <p class="keys">Space pumps. F jumps. T tacks the sail through the wind. In the air, W and S flip, A and D roll.</p>
+  </section>
+
+  <div id="flash" aria-live="polite"></div>
+
+  <div id="hud">
+    <div id="telemetry">
+      <div class="speed-row">
+        <span id="speed">0.0</span>
+        <small>kn</small>
+      </div>
+      <p id="ride">hull</p>
+      <p id="status">Push down, then let it rise</p>
+      <div class="meters">
+        <span id="power">0 W</span>
+        <span id="work">0.0 kJ</span>
+      </div>
+      <p class="meta"><span id="score">0</span> tagged · <span id="distance">0 m</span></p>
+      <p class="meta">best <span id="best">0 tagged · 0 m · 0.0 kn</span></p>
+    </div>
+
+    <div id="modes" role="tablist" aria-label="Rig">
+      <button type="button" data-mode="none" class="is-on">None</button>
+      <button type="button" data-mode="wing">Wing</button>
+      <button type="button" data-mode="sail">Sail</button>
+    </div>
+
+    <div id="highway" aria-label="Keys to stay hovering">
+      <p id="chart-judge" aria-live="polite"></p>
+      <div id="chart-track">
+        <div id="chart-notes"></div>
+        <div id="chart-line"></div>
+        <div id="chart-keys">
+          <b data-key="KeyW">W<small>nose down</small></b>
+          <b data-key="Space">Space<small>pump</small></b>
+          <b data-key="KeyS">S<small>nose up</small></b>
+        </div>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button type="button" id="steer-left" aria-label="Steer left">Left</button>
+      <button type="button" id="push" aria-label="Push down">Push<span>down</span></button>
+      <button type="button" id="steer-right" aria-label="Steer right">Right</button>
+      <button type="button" id="tack" aria-label="Tack through the wind">Tack</button>
+    </div>
+
+    <div id="wind" title="Wind direction relative to the bow">
+      <i id="wind-arrow"></i>
+      <span>wind</span>
+    </div>
+
+    <button type="button" id="mute">Sound on</button>
+  </div>
+
+  <aside id="dev-panel" hidden>
+    <strong>Dev</strong>
+    <label>Wind <input id="dev-wind" type="range" min="0" max="2" step="0.05" value="1" /></label>
+    <label>Swell <input id="dev-waves" type="range" min="0" max="1.6" step="0.05" value="1" /></label>
+    <button type="button" id="dev-speed">Grant speed</button>
+    <button type="button" id="dev-reset">Reset</button>
+    <span id="dev-fps">— fps</span>
+  </aside>
+
+  <div id="fatal" hidden>
+    <h2>The water didn’t start</h2>
+    <p></p>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

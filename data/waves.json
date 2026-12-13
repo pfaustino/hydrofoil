@@ -1,0 +1,12 @@
+{
+  "waves": [
+    { "dir": 0.15, "amplitude": 0.55, "length": 70, "steepness": 0.62 },
+    { "dir": 0.45, "amplitude": 0.32, "length": 36, "steepness": 0.72 },
+    { "dir": -0.35, "amplitude": 0.18, "length": 18, "steepness": 0.84 },
+    { "dir": 0.9, "amplitude": 0.1, "length": 9, "steepness": 0.9 },
+    { "dir": 0.0, "amplitude": 0.28, "length": 110, "steepness": 0.45 },
+    { "dir": 1.4, "amplitude": 0.06, "length": 5.5, "steepness": 1.0 },
+    { "dir": -0.8, "amplitude": 0.12, "length": 14, "steepness": 0.88 },
+    { "dir": 2.2, "amplitude": 0.04, "length": 3.8, "steepness": 1.0 }
+  ]
+}
